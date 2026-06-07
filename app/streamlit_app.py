@@ -81,6 +81,7 @@ def render_sidebar() -> None:
 
     try:
         summary = get_database_url_summary()
+
         if summary.get("has_database_url"):
             st.sidebar.success("Conexión configurada")
             st.sidebar.write(f"**Host:** `{summary.get('host', 'no disponible')}`")
@@ -100,12 +101,77 @@ def render_header() -> None:
         None.
     """
     st.title("📦 RetailOps BI")
-    st.subheader("Inteligencia comercial, logística, calidad de datos y base predictiva para e-commerce")
-    st.write(
-        "Proyecto end-to-end conectado a PostgreSQL/Neon. "
-        "El pipeline ETL ya carga datos Olist, crea tablas analíticas, vistas BI "
-        "y una vista base para Machine Learning."
+    st.subheader(
+        "Inteligencia comercial, logística, calidad de datos y riesgo predictivo para e-commerce"
     )
+
+
+def render_project_description() -> None:
+    """
+    Renderiza una introducción ejecutiva sin duplicar información.
+
+    La sección cubre:
+    1. Qué es la aplicación.
+    2. Qué problema de negocio atiende.
+    3. Qué dataset utiliza.
+    4. Qué arquitectura implementa.
+    """
+    logger = logging.getLogger("retailops.streamlit")
+
+    try:
+        st.markdown("### Descripción y propósito")
+
+        st.markdown(
+            """
+            **RetailOps BI** es una solución end-to-end de analítica de datos para
+            e-commerce. Integra un pipeline ETL en Python, una base PostgreSQL en
+            Neon, vistas SQL de negocio, un dashboard interactivo en Streamlit y una
+            sección de Machine Learning para estimar riesgo de entrega tardía.
+
+            El propósito de la aplicación es transformar datos operativos en una
+            herramienta de toma de decisiones. Permite analizar ventas, órdenes,
+            ticket promedio, costos de flete, desempeño logístico, calidad de datos y
+            riesgo predictivo por pedido, estado y categoría.
+            """
+        )
+
+        st.markdown("### Origen del dataset")
+
+        st.markdown(
+            """
+            El dataset utilizado es **Brazilian E-Commerce Public Dataset by Olist**,
+            publicado en Kaggle. Contiene aproximadamente 100 mil órdenes de
+            e-commerce realizadas entre 2016 y 2018 en Brasil, con información de
+            pedidos, productos, clientes, pagos, flete, vendedores, ubicación y reseñas.
+
+            Para esta versión MVP se integran órdenes, productos vendidos, clientes,
+            pagos, vendedores y categorías de producto. La interfaz no consulta CSVs:
+            los datos son procesados, validados y cargados previamente en
+            PostgreSQL/Neon.
+            """
+        )
+
+        with st.expander("Arquitectura implementada", expanded=False):
+            st.code(
+                """Olist CSV
+   ↓
+Python ETL estructurado
+   ↓
+PostgreSQL / Neon
+   ↓
+Tablas staging + analytics
+   ↓
+Vistas SQL BI + ML
+   ↓
+Streamlit Dashboard""",
+                language="text",
+            )
+
+        st.divider()
+
+    except Exception as exc:
+        logger.exception("Error al renderizar la descripción del proyecto: %s", exc)
+        st.warning("No fue posible cargar la descripción inicial del proyecto.")
 
 
 def render_status_cards(status_df: pd.DataFrame) -> None:
@@ -131,41 +197,16 @@ def render_status_cards(status_df: pd.DataFrame) -> None:
     col4.metric("Tasa tardía", format_percent(row.get("late_delivery_rate", 0.0)))
 
 
-def render_project_flow() -> None:
+def render_available_pages() -> None:
     """
-    Renderiza el flujo arquitectónico del proyecto.
-
-    Returns:
-        None.
-    """
-    st.markdown("### Flujo implementado")
-    st.code(
-        """archive.zip / Olist CSV
-   ↓
-Python ETL estructurado
-   ↓
-PostgreSQL / Neon
-   ↓
-Tablas staging + analytics
-   ↓
-Vistas BI + vista ML
-   ↓
-Streamlit Dashboard""",
-        language="text",
-    )
-
-
-def render_next_steps() -> None:
-    """
-    Renderiza navegación sugerida.
+    Renderiza una guía breve de navegación.
 
     Returns:
         None.
     """
     st.markdown("### Páginas disponibles")
     st.write(
-        "Usa el menú lateral de Streamlit para navegar por el resumen ejecutivo, "
-        "logística, estadística descriptiva, calidad de datos y ML Delivery Risk."
+        "Usa el menú lateral de Streamlit para navegar por los módulos analíticos."
     )
 
     checks: list[str] = [
@@ -173,7 +214,10 @@ def render_next_steps() -> None:
         "Logística: flete, tiempos de entrega y retrasos por estado.",
         "Estadística: histogramas, dispersión, boxplots y outliers.",
         "Calidad de Datos: validaciones críticas y advertencias del pipeline.",
-        "Predicción ML: vista base para entrenar el modelo de riesgo de entrega tardía.",
+        (
+            "Predicción ML: métricas del modelo, scores de riesgo, diagnóstico de "
+            "errores y priorización Top-K."
+        ),
     ]
 
     for item in checks:
@@ -186,21 +230,21 @@ def main() -> None:
 
     Secuencia:
     1. Configura página y logging.
-    2. Renderiza encabezado y barra lateral.
+    2. Renderiza encabezado, barra lateral y descripción del proyecto.
     3. Verifica conexión consultando vw_sales_summary.
-    4. Muestra estado del proyecto y flujo implementado.
+    4. Muestra KPIs principales y navegación disponible.
     """
     configure_page()
     logger = configure_logging()
     render_sidebar()
     render_header()
+    render_project_description()
 
     try:
         logger.info("Consultando estado general del proyecto.")
         status_df = load_project_status()
         render_status_cards(status_df)
-        render_project_flow()
-        render_next_steps()
+        render_available_pages()
     except Exception as exc:
         logger.exception("No se pudo renderizar la portada: %s", exc)
         st.error("No se pudo conectar al backend analítico.")
