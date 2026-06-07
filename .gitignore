@@ -27,3 +27,5 @@ reports/*.tmp
 
 # Modelo entrenado local
 models/*.joblib
+
+requirements_ml.txt
