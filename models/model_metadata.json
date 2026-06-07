@@ -1,0 +1,42 @@
+{
+  "model_version": "late_delivery_logreg_20260607_013509",
+  "trained_at": "2026-06-07T01:35:10.584937",
+  "target_name": "late_delivery",
+  "train_rows": 77176,
+  "test_rows": 19294,
+  "positive_rate_train": 0.08817508033585571,
+  "positive_rate_test": 0.05291800559759511,
+  "roc_auc": 0.7044777346601894,
+  "average_precision": 0.10831123869914953,
+  "precision_score": 0.10072297075254683,
+  "recall_score": 0.6003917727717923,
+  "f1_score": 0.17250598001969888,
+  "threshold": 0.5518976976160277,
+  "notes": "LogisticRegression(class_weight='balanced') con split temporal 80/20. Features conocidas antes de la entrega; sin fuga de información posterior.",
+  "model_path": "D:\\DISCO C\\Antonio Toro\\Proyectos_IA\\Proyecto_retailops-bi-olist-starter\\retailops-bi-olist\\models\\late_delivery_model.joblib",
+  "numeric_features": [
+    "total_price",
+    "total_freight",
+    "freight_ratio",
+    "item_count",
+    "product_count",
+    "seller_count",
+    "product_weight_g_mean",
+    "product_volume_cm3_mean",
+    "payment_total",
+    "max_installments",
+    "payment_rows",
+    "estimated_days",
+    "shipping_limit_days",
+    "purchase_month",
+    "purchase_dayofweek",
+    "purchase_hour",
+    "purchase_quarter"
+  ],
+  "categorical_features": [
+    "customer_state",
+    "seller_state",
+    "main_category",
+    "main_payment_type"
+  ]
+}

@@ -1,0 +1,29 @@
+# Entorno Python
+.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Variables de entorno y secretos
+.env
+.env.local
+.streamlit/secrets.toml
+
+# Logs
+logs/
+*.log
+
+# Datos crudos
+data/raw/*
+!data/raw/README.md
+
+# Archivos temporales
+reports/*.tmp
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Modelo entrenado local
+models/*.joblib

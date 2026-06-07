@@ -1,0 +1,11 @@
+{
+  "generated_at": "2026-06-07T01:34:55.887937",
+  "rows": 96470,
+  "columns": 24,
+  "positive_rows": 7826,
+  "negative_rows": 88644,
+  "positive_rate": 0.081124,
+  "source_view": "vw_ml_training_dataset",
+  "target_table": "ml_delivery_training_dataset",
+  "inserted_rows": 96470
+}

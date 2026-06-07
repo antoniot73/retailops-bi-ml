@@ -1,0 +1,16 @@
+{
+  "model_version": "late_delivery_logreg_20260607_013509",
+  "trained_at": "2026-06-07T01:35:10.584937",
+  "target_name": "late_delivery",
+  "train_rows": 77176,
+  "test_rows": 19294,
+  "positive_rate_train": 0.08817508033585571,
+  "positive_rate_test": 0.05291800559759511,
+  "roc_auc": 0.7044777346601894,
+  "average_precision": 0.10831123869914953,
+  "precision_score": 0.10072297075254683,
+  "recall_score": 0.6003917727717923,
+  "f1_score": 0.17250598001969888,
+  "threshold": 0.5518976976160277,
+  "notes": "LogisticRegression(class_weight='balanced') con split temporal 80/20. Features conocidas antes de la entrega; sin fuga de información posterior."
+}

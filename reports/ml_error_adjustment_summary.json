@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-06-07T02:13:36.242278+00:00",
+  "model_context": {
+    "model_version": "late_delivery_logreg_20260607_013509",
+    "threshold": 0.551898,
+    "trained_at": "2026-06-07 01:35:10.584937"
+  },
+  "total_rows": 96470,
+  "total_late": 7826,
+  "baseline_late_rate": 0.08112366538820359,
+  "current_threshold": {
+    "threshold": 0.55,
+    "precision": 0.16092741499296867,
+    "recall": 0.5702785586506517,
+    "f1": 0.25101943249247727,
+    "f2": 0.3779832986093467,
+    "false_positives": 23270,
+    "false_negatives": 3363
+  },
+  "recommended_threshold_max_f2": {
+    "threshold": 0.49,
+    "precision": 0.14088969182834551,
+    "recall": 0.6875798619984667,
+    "f1": 0.2338599274212825,
+    "f2": 0.3871390131948142,
+    "false_positives": 32812,
+    "false_negatives": 2445
+  },
+  "top10_analysis": {
+    "top_n_orders": 9647,
+    "late_orders_in_top": 2112,
+    "precision_at_k": 0.21892816419612315,
+    "recall_at_k": 0.2698696652185024,
+    "lift_at_k": 2.698696652185024
+  },
+  "output_files": {
+    "risk_band_csv": "D:\\DISCO C\\Antonio Toro\\Proyectos_IA\\Proyecto_retailops-bi-olist-starter\\retailops-bi-olist\\reports\\ml_risk_band_error_analysis.csv",
+    "threshold_csv": "D:\\DISCO C\\Antonio Toro\\Proyectos_IA\\Proyecto_retailops-bi-olist-starter\\retailops-bi-olist\\reports\\ml_threshold_error_analysis.csv",
+    "topk_csv": "D:\\DISCO C\\Antonio Toro\\Proyectos_IA\\Proyecto_retailops-bi-olist-starter\\retailops-bi-olist\\reports\\ml_topk_lift_analysis.csv",
+    "summary_json": "D:\\DISCO C\\Antonio Toro\\Proyectos_IA\\Proyecto_retailops-bi-olist-starter\\retailops-bi-olist\\reports\\ml_error_adjustment_summary.json"
+  },
+  "postgres_tables": [
+    "ml_risk_band_error_analysis",
+    "ml_threshold_error_analysis",
+    "ml_topk_lift_analysis",
+    "ml_threshold_recommendations"
+  ]
+}
